@@ -57,7 +57,8 @@ class LoggedSet(Base):
     actual_rpe: Mapped[float | None] = mapped_column(Float, nullable=True)
     note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_accessory: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    logged_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    #to record the time when the set was logged, we can use a timestamp column with a default value of the current time
+    time_logged_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     user: Mapped[User] = relationship(back_populates="sets")
 
